@@ -1,0 +1,6 @@
+Devolvé un JSON con estos campos para "{title}" de {author}:
+- year (int): año de publicación
+- genre (str): género en español (Ensayo, Novela, Biografía, etc)
+- bio (str): biografía del autor en 2-3 oraciones en español
+
+Solo el JSON, sin explicaciones.

@@ -84,3 +84,41 @@ def save_session_exchange(book_id: str, question: str, answer: str, added_contex
         id=data["id"],
         book_id=data["book_id"],
         question=data["question"],
+    )
+
+
+
+def get_finished_books() -> list[Book]:
+    logger.info("Buscando libros leídos...")
+
+    result = supabase.table(TABLES["table_books"])\
+        .select("*")\
+        .not_.is_("finish_date", "null")\
+        .execute()
+
+    return [
+        Book(
+            id=b["id"],
+            title=b["title"],
+            author_id=b["author_id"],
+            year=b.get("year"),
+            genre=b.get("genre"),
+            finish_date=b.get("finish_date"),
+            analysis_summary=b.get("analysis_summary")
+        )
+        for b in result.data
+    ]
+
+
+def save_summary(book_id: str, summary: str, embedding: list[float]) -> None:
+    logger.info(f"Guardando resumen para libro: {book_id}")
+
+    supabase.table(TABLES["table_books"])\
+        .update({
+            "analysis_summary": summary,
+            "summary_embedding": embedding
+        })\
+        .eq("id", book_id)\
+        .execute()
+
+    logger.info("Resumen guardado")
