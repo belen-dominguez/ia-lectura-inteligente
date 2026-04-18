@@ -1,0 +1,16 @@
+openai:
+  model: gpt-4o-mini
+  temperature: 0.7
+  max_tokens: 1000
+  embedding_model: text-embedding-3-small
+
+supabase:
+  table_authors: authors
+  table_books: books
+  table_quotes: quotes
+  table_sessions: analysis_sessions
+  table_memory: chat_memory
+
+agent:
+  language: es-AR
+  max_exchanges_before_summary: 5
