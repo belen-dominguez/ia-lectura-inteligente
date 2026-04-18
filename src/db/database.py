@@ -84,6 +84,7 @@ def save_session_exchange(book_id: str, question: str, answer: str, added_contex
         id=data["id"],
         book_id=data["book_id"],
         question=data["question"],
+        answer=data["answer"] 
     )
 
 
@@ -122,3 +123,40 @@ def save_summary(book_id: str, summary: str, embedding: list[float]) -> None:
         .execute()
 
     logger.info("Resumen guardado")
+
+
+def get_previous_sessions(book_id: str) -> list[AnalysisSession]:
+    logger.info(f"Buscando sesiones anteriores para libro: {book_id}")
+
+    result = supabase.table(TABLES["table_sessions"])\
+        .select("*")\
+        .eq("book_id", book_id)\
+        .order("created_at")\
+        .execute()
+
+    return [
+        AnalysisSession(
+            id=s["id"],
+            book_id=s["book_id"],
+            question=s["question"],
+            answer=s["answer"],
+            added_context=s.get("added_context")
+        )
+        for s in result.data
+    ]
+
+
+def save_quote(book_id: str, content: str, page: int = None, reflection: str = None) -> Quote:
+    logger.info(f"Guardando cita del libro: {book_id}")
+
+    result = supabase.table(TABLES["table_quotes"])\
+        .insert({
+            "book_id": book_id,
+            "content": content,
+            "page": page,
+            "reflection": reflection
+        })\
+        .execute()
+
+    data = result.data[0]
+    return Quote(id=data["id"], book_id=data["book_id"], content=data["content"])
