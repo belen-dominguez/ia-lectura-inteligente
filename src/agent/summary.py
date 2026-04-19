@@ -28,10 +28,33 @@ def generate_summary(history: list[dict], book_title: str) -> str:
 
 
 def close_session(book_id: str, book_title: str, history: list[dict]) -> None:
-    logger.info("Cerrando sesión y guardando resumen...")
+    logger.info("Generando resumen...")
 
     summary = generate_summary(history, book_title)
-    embedding = generate_embedding(summary)
 
+    print(f"\n--- RESUMEN ---\n")
+    print(summary)
+    print(f"\n---------------\n")
+
+    confirmacion = input("¿Guardamos este resumen? (si/editar/no): ").strip().lower()
+
+    if confirmacion in ["no"]:
+        logger.info("Resumen descartado por el usuario")
+        print("\nResumen descartado.\n")
+        return
+
+    if confirmacion == "editar":
+        print("\nEscribí tu resumen corregido (enter dos veces para terminar):\n")
+        lines = []
+        while True:
+            line = input()
+            if line == "":
+                break
+            lines.append(line)
+        summary = "\n".join(lines)
+
+    embedding = generate_embedding(summary)
     save_summary(book_id=book_id, summary=summary, embedding=embedding)
     logger.info("Resumen guardado exitosamente")
+    print("\nResumen guardado.")
+    print("\n¿Querés hablar de otro libro?\n")

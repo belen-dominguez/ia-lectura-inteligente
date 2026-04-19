@@ -42,6 +42,13 @@ def run():
                 genre=metadata.get("genre")
             )
             logger.info(f"Libro activo: {current_book.title}")
+
+            # ── Arrancar conversación ─────────────────────
+            opening = chat(history, f"Terminé de leer {current_book.title} de {detected['author']}")
+            print(f"\nAsistente: {opening}\n")
+            history.append({"role": "user", "content": f"Terminé de leer {current_book.title}"})
+            history.append({"role": "assistant", "content": opening})
+
         else:
             print("\nNo entendí qué libro leíste. ¿Me podés decir el título y el autor?\n")
 
@@ -64,10 +71,10 @@ def run():
                     book_title=current_book.title,
                     history=history
                 )
-                print("\nResumen guardado. ¿Querés hablar de otro libro?\n")
                 history = []
                 current_book = None
-                break
+                run()
+                return
             else:
                 print("\nOk, seguimos.\n")
                 waiting_for_summary_confirmation = False

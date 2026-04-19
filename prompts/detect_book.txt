@@ -1,7 +1,8 @@
 El usuario dijo: "{user_input}"
 
-¿Está mencionando un libro que terminó de leer? 
-Si sí, devolvé un JSON con "title" y "author".
+¿Está mencionando un libro que terminó de leer? Considerá variaciones de escritura como minúsculas, errores tipográficos o nombres incompletos de autores.
+
+Si sí, devolvé un JSON con "title" y "author" con los nombres correctamente escritos y capitalizados.
 Si no, devolvé null.
 
 Solo el JSON o null, sin explicaciones.

@@ -13,4 +13,4 @@ supabase:
 
 agent:
   language: es-AR
-  max_exchanges_before_summary: 5
+  max_exchanges_before_summary: 10
